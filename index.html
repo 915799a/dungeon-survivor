@@ -133,7 +133,7 @@ b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.life<=0){if(b.k==2)boom(b.x,b.y,45+6*wl.fir,b.d);
 for(const e of E){if(!e.a)continue;if((e.x-b.x)**2+(e.y-b.y)**2<(e.r+b.r)**2){if(b.k==1){if(e.ax>0)continue;e.ax=.35;dmg(e,b.d)}else if(b.k==2){boom(b.x,b.y,45+6*wl.fir,b.d);b.a=0;break}else{dmg(e,b.d,'#ffe2a0');if(b.pi--<=0){b.a=0;break}}}}}
 /* 적 */
 for(let i=0;i<MAXE;i++){const e=E[i];if(!e.a)continue;const dx=pl.x-e.x,dy=pl.y-e.y,d=Math.hypot(dx,dy)||1;
-if(d>950){const an=Math.random()*6.283,rd=Math.max(W,H)*.6+30;e.x=pl.x+Math.cos(an)*rd;e.y=pl.y+Math.sin(an)*rd;continue}
+if(d>Math.max(W,H)*.75+60){const an=Math.random()*6.283,rd=Math.max(W,H)*.6+30;e.x=pl.x+Math.cos(an)*rd;e.y=pl.y+Math.sin(an)*rd;continue}
 const sp=e.sp*(e.fl>0?.6:1);e.x+=dx/d*sp*dt;e.y+=dy/d*sp*dt;e.fl-=dt;e.sh-=dt;e.ax-=dt;
 for(let j=i+1;j<MAXE;j++){const o=E[j];if(!o.a)continue;const ex=o.x-e.x,ey=o.y-e.y,mm=(e.r+o.r)*.8;if(ex*ex+ey*ey<mm*mm){const dd=Math.hypot(ex,ey)||1,p=(mm-dd)*.4;e.x-=ex/dd*p;e.y-=ey/dd*p;o.x+=ex/dd*p;o.y+=ey/dd*p}}
 if(d<e.r+9&&pl.iv<=0){hurt(e.dm);if(st=='dead')return}}
